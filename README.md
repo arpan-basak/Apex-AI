@@ -5,6 +5,19 @@ It helps users search their device, find documents and OCR text, launch apps,
 understand natural-language commands, make web searches, and optionally use
 AI chat with relevant document context.
 
+## Screenshots
+
+<table>
+  <tr>
+    <th scope="col">Search home</th>
+    <th scope="col">On-device app results</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/home.png" width="280" alt="Apex AI search home with quick actions and a search box"></td>
+    <td><img src="docs/screenshots/app-search.png" width="280" alt="Apex AI Apps tab showing three results for calculator"></td>
+  </tr>
+</table>
+
 ## What it can do
 
 - Search installed apps, contacts, documents, and indexed OCR text.
