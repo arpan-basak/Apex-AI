@@ -1,0 +1,22 @@
+name: Stage verified portfolio APK
+on:
+  push:
+    branches: [portfolio-android-preview]
+    paths: ['.github/workflows/stage-portfolio-apk.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apex-ai-arm64-preview
+          run-id: 47154438606
+          github-token: ${{ github.token }}
+      - name: Stage the build for signature verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create portfolio-v2.1.0 --repo "$GITHUB_REPOSITORY" --target c7661857723cfa6130a5340d6eb454cf8b440a5d --draft --title 'Apex AI 2.1.0 · Android portfolio preview' --notes 'ARM64 Android preview for local device search. Firebase account sync is disabled.' app-arm64-v8a-release.apk
